@@ -13,6 +13,15 @@ npm install
 npm run dev
 ```
 
+## Check it
+
+| Command             | What it checks                                                 |
+| ------------------- | -------------------------------------------------------------- |
+| `npm run lint`      | Formatting, accessibility rules and hooks                      |
+| `npm run typecheck` | Types                                                          |
+| `npm test`          | Components and functions                                       |
+| `npm run e2e`       | The site in a browser, after `npx playwright install chromium` |
+
 ## License
 
 [MIT](LICENSE). Made by [Carlos José Castro Galante](https://carlosjcastrog.com).
