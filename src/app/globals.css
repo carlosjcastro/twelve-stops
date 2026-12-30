@@ -1,0 +1,25 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #321430;
+  color: #fff1dc;
+  font-family: system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+main {
+  width: min(60rem, 100%);
+  margin-inline: auto;
+  padding: 4rem 1rem;
+}
+
+h1 {
+  margin: 0;
+  line-height: 1.1;
+}

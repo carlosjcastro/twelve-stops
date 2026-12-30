@@ -1,0 +1,32 @@
+{
+  "name": "twelve-stops",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A walk through the twelve things I started in 2026.",
+  "license": "MIT",
+  "author": "Carlos José Castro Galante (https://carlosjcastrog.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/carlosjcastro/twelve-stops.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.2"
+  }
+}
