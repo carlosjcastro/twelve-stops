@@ -1,0 +1,12 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  color: inherit;
+  font-weight: var(--weight-strong);
+  text-underline-offset: 0.25em;
+}
+
+.link:hover {
+  color: var(--color-sun);
+}

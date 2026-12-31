@@ -1,16 +1,35 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("opens and explains itself", async ({ page }) => {
-  await page.goto("/");
+const versions = [
+  {
+    locale: "en",
+    title: "Twelve things I started in 2026",
+    change: "Leer en español",
+  },
+  {
+    locale: "es",
+    title: "Doce cosas que empecé en 2026",
+    change: "Read in English",
+  },
+];
 
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Twelve Stops");
-});
+for (const { locale, title, change } of versions) {
+  test.describe(`in ${locale}`, () => {
+    test("opens and explains itself", async ({ page }) => {
+      await page.goto(`/${locale}`);
 
-test("has no detectable accessibility problems", async ({ page }) => {
-  await page.goto("/");
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+      await expect(page.getByRole("link", { name: change })).toBeVisible();
+    });
 
-  const { violations } = await new AxeBuilder({ page }).analyze();
+    test("has no detectable accessibility problems", async ({ page }) => {
+      await page.goto(`/${locale}`);
 
-  expect(violations).toEqual([]);
-});
+      const { violations } = await new AxeBuilder({ page }).analyze();
+
+      expect(violations).toEqual([]);
+    });
+  });
+}
