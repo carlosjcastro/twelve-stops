@@ -1,0 +1,17 @@
+.message {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  width: min(var(--width-content), 100%);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  color: var(--color-sun);
+  font-weight: var(--weight-strong);
+  text-underline-offset: 0.25em;
+}
