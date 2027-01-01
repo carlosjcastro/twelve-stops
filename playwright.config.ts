@@ -9,7 +9,11 @@ export default defineConfig({
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
   reporter: isCI ? [["github"], ["html", { open: "never" }]] : "list",
-  use: { baseURL, trace: "on-first-retry" },
+  use: {
+    baseURL,
+    trace: "on-first-retry",
+    launchOptions: { args: ["--enable-unsafe-swiftshader"] },
+  },
   projects: [
     { name: "desktop", use: devices["Desktop Chrome"] },
     { name: "mobile", use: devices["Pixel 7"] },

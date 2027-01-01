@@ -1,0 +1,12 @@
+.workshop {
+  display: grid;
+  gap: var(--space-md);
+  width: min(var(--width-content), 100%);
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+}
+
+.lead {
+  max-width: var(--width-reading);
+  font-size: var(--text-lead);
+}

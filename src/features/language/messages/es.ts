@@ -14,6 +14,15 @@ export const es: Messages = {
     title: "Doce cosas que empecé en 2026",
     lead: "Algunas salieron bien, otras quedaron en el camino y unas pocas todavía están en marcha",
   },
+  workshop: {
+    title: "El taller de juguetes",
+    lead: "Cada parada del camino es un juguete armado con piezas simples, y acá se revisa cada uno antes de salir",
+    loading: "Armando el juguete",
+    unavailable:
+      "Este navegador no puede dibujar en 3D, así que acá va la descripción del juguete",
+    robot:
+      "Un robot verde azulado con ojos amarillos, dos luces en el pecho y una antena",
+  },
   notFound: {
     title: "Esta parada no existe",
     text: "Puede que la dirección tenga un error o que la página haya cambiado de lugar",
