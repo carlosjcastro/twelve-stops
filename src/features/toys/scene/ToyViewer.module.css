@@ -1,6 +1,8 @@
 .stage {
   display: grid;
-  height: clamp(20rem, 60vh, 34rem);
+  width: 100%;
+  max-height: min(65vh, 34rem);
+  aspect-ratio: 1;
   overflow: hidden;
   border-radius: var(--radius-panel);
   background: var(--color-cream);
