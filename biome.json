@@ -38,6 +38,12 @@
       "suspicious": { "noConsole": "error", "noExplicitAny": "error" }
     }
   },
+  "overrides": [
+    {
+      "includes": ["src/features/*/scene/**"],
+      "linter": { "rules": { "a11y": { "noStaticElementInteractions": "off" } } }
+    }
+  ],
   "assist": {
     "enabled": true,
     "actions": { "source": { "organizeImports": "on" } }
