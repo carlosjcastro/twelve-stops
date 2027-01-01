@@ -1,0 +1,21 @@
+.stage {
+  display: grid;
+  height: clamp(20rem, 60vh, 34rem);
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.scene {
+  min-width: 0;
+  min-height: 0;
+}
+
+.message {
+  display: grid;
+  gap: var(--space-sm);
+  place-content: center;
+  padding: var(--space-lg);
+  text-align: center;
+}
