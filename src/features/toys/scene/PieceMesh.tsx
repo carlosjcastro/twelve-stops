@@ -3,11 +3,14 @@ import { Quaternion, Vector3 } from "three";
 import { palette } from "@/features/toys/palette";
 import type { PlacedPiece } from "@/features/toys/placePiece";
 import { createBox, getScale, unitGeometries } from "@/features/toys/scene/pieceGeometry";
+import { usePieceMotion } from "@/features/toys/scene/usePieceMotion";
+import type { Playback } from "@/features/toys/scene/usePlayback";
 
 const UP = new Vector3(0, 1, 0);
 
 interface PieceMeshProps {
   piece: PlacedPiece;
+  playback: Playback;
 }
 
 function usePieceGeometry({ shape, size }: PlacedPiece) {
@@ -18,25 +21,37 @@ function usePieceGeometry({ shape, size }: PlacedPiece) {
   return shape === "box" ? box : unitGeometries[shape];
 }
 
-export function PieceMesh({ piece }: PieceMeshProps) {
+export function PieceMesh({ piece, playback }: PieceMeshProps) {
   const geometry = usePieceGeometry(piece);
-  const turn = useMemo(
+  const { body, material } = usePieceMotion(piece, playback);
+  const tilt = useMemo(
     () => new Quaternion().setFromUnitVectors(UP, new Vector3(...piece.direction)),
     [piece.direction],
   );
 
   if (!geometry) return null;
 
+  const canFade = piece.move === "rise";
+  const color = palette[piece.color];
+
   return (
-    <mesh
-      castShadow
-      receiveShadow
-      geometry={geometry}
-      position={piece.center}
-      quaternion={turn}
-      scale={getScale(piece.shape, piece.size)}
-    >
-      <meshStandardMaterial color={palette[piece.color]} roughness={0.82} />
-    </mesh>
+    <group ref={body} position={piece.center}>
+      <mesh
+        castShadow={!canFade}
+        receiveShadow
+        geometry={geometry}
+        quaternion={tilt}
+        scale={getScale(piece.shape, piece.size)}
+      >
+        <meshStandardMaterial
+          ref={material}
+          color={color}
+          emissive={color}
+          emissiveIntensity={0}
+          roughness={0.82}
+          transparent={canFade}
+        />
+      </mesh>
+    </group>
   );
 }

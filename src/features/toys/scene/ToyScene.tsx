@@ -1,12 +1,8 @@
 import { Canvas } from "@react-three/fiber";
-import type { PlacedPiece } from "@/features/toys/placePiece";
-import { PieceMesh } from "@/features/toys/scene/PieceMesh";
+import { Framing } from "@/features/toys/scene/Framing";
+import { ToyModel, type ToyModelProps } from "@/features/toys/scene/ToyModel";
 
-interface ToySceneProps {
-  pieces: readonly PlacedPiece[];
-}
-
-export default function ToyScene({ pieces }: ToySceneProps) {
+export default function ToyScene(props: ToyModelProps) {
   return (
     <Canvas
       flat
@@ -14,8 +10,8 @@ export default function ToyScene({ pieces }: ToySceneProps) {
       frameloop="demand"
       dpr={[1, 2]}
       camera={{ position: [2.6, 3.2, 10], fov: 28 }}
-      onCreated={({ camera }) => camera.lookAt(0, 1.7, 0)}
     >
+      <Framing />
       <hemisphereLight args={["#ffffff", "#c9b6a0", 1.6]} />
       <directionalLight
         castShadow
@@ -25,11 +21,7 @@ export default function ToyScene({ pieces }: ToySceneProps) {
         shadow-mapSize={[1024, 1024]}
         shadow-normalBias={0.03}
       />
-      <group>
-        {pieces.map((piece) => (
-          <PieceMesh key={piece.id} piece={piece} />
-        ))}
-      </group>
+      <ToyModel {...props} />
       <mesh receiveShadow rotation-x={-Math.PI / 2}>
         <planeGeometry args={[30, 30]} />
         <shadowMaterial opacity={0.18} />

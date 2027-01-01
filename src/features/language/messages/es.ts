@@ -17,11 +17,28 @@ export const es: Messages = {
   workshop: {
     title: "El taller de juguetes",
     lead: "Cada parada del camino es un juguete armado con piezas simples, y acá se revisa cada uno antes de salir",
+    choose: "Elegí un juguete",
+    turn: "Girar el juguete",
+    touch: "Tocar el juguete",
     loading: "Armando el juguete",
-    unavailable:
-      "Este navegador no puede dibujar en 3D, así que acá va la descripción del juguete",
-    robot:
-      "Un robot verde azulado con ojos amarillos, dos luces en el pecho y una antena",
+    unavailable: "El juguete no se puede dibujar en 3D acá, así que te contamos cómo es",
+    toys: {
+      robot: {
+        name: "Robot",
+        description:
+          "Un robot verde azulado con ojos amarillos, una antena y dos luces en el pecho que se prenden al tocarlo",
+      },
+      shelf: {
+        name: "Formas",
+        description:
+          "Un estante de madera con las ocho formas con las que se arma cada juguete, una caja, un cilindro, un vaso, un cono, una esfera, un disco, un anillo y una varilla",
+      },
+      table: {
+        name: "Movimientos",
+        description:
+          "Una mesa con una lámpara que se prende, un molinete que gira, una planta que se balancea y una taza con vapor que sube",
+      },
+    },
   },
   notFound: {
     title: "Esta parada no existe",
