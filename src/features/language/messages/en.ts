@@ -15,9 +15,28 @@ export const en = {
   workshop: {
     title: "The toy workshop",
     lead: "Every stop on the road is a toy built from simple pieces, and this is where each one is checked before it goes out",
+    choose: "Choose a toy",
+    turn: "Turn the toy",
+    touch: "Touch the toy",
     loading: "Building the toy",
-    unavailable: "This browser can't draw in 3D, so the toy is described here instead",
-    robot: "A teal robot with yellow eyes, two lights on its chest and an antenna",
+    unavailable: "The toy can't be drawn in 3D here, so this is what it looks like",
+    toys: {
+      robot: {
+        name: "Robot",
+        description:
+          "A teal robot with yellow eyes, an antenna and two lights on its chest that glow when it's touched",
+      },
+      shelf: {
+        name: "Shapes",
+        description:
+          "A wooden shelf with the eight shapes every toy is built from, a box, a cylinder, a cup, a cone, a sphere, a disc, a ring and a bar",
+      },
+      table: {
+        name: "Moves",
+        description:
+          "A table with a lamp that glows, a pinwheel that spins, a plant that sways and a cup with rising steam",
+      },
+    },
   },
   notFound: {
     title: "This stop doesn't exist",
